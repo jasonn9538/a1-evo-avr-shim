@@ -156,6 +156,21 @@ JSON parses.
   bytecode inside the packaged executable; the shim fixes the data on the wire
   instead.
 
+## AI disclosure
+
+This project was built with AI assistance. The protocol analysis, the diagnosis
+of the `0x7B` length-byte collision, and the code in this repository were
+produced by Anthropic's Claude (via Claude Code) working with the repository
+owner. Commits are co-authored accordingly.
+
+The findings are not speculation — they were verified against real hardware
+(a Denon AVR-X3800H) by capturing live frames on port 1256: the 379-byte
+payload, the resulting misplaced `{` at offset 17, and the checksum formula
+were all confirmed on the wire, and `selftest.py` reproduces both the failure
+(directly against the receiver) and the fix (through the shim). The limitations
+in the section above are stated because they are genuinely untested, not as
+boilerplate hedging.
+
 ## Credits
 
 A1 Evo Express is by OCA (Obsessive Compulsive Audiophile). This repository is
