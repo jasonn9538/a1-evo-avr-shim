@@ -101,8 +101,39 @@ Start the shim, pointing it at your receiver's real IP:
 python avrshim.py 192.168.1.50
 ```
 
+Or omit the address and let it find the receiver itself:
+
+```
+python avrshim.py
+```
+
+To just see what it finds without starting the shim:
+
+```
+python avrshim.py --list
+```
+
 On Windows you can double-click `run-avrshim.bat` instead, which prompts for the
-IP. Leave the window open.
+IP and searches automatically if you leave it blank. Leave the window open.
+
+### How the search works
+
+It mirrors A1 Evo Express's own discovery so that "found" means the same thing
+to both: an SSDP `M-SEARCH` to `239.255.255.250:1900` with `MX: 2` for the
+targets `urn:schemas-denon-com:device:Receiver:1`,
+`urn:schemas-upnp-org:device:MediaRenderer:1`, `upnp:rootdevice` and
+`ssdp:all`; then each `LOCATION` header is fetched, and devices are kept when
+their description matches `(Denon|Marantz)`.
+
+It differs from the app in one deliberate way: the search is sent from **every**
+local interface, not just the default one. On a machine with a VPN, VirtualBox
+or WSL installed, a search sent from the wrong interface silently finds nothing
+— which is a common reason the app reports `Found 0 distinct device
+description(s)` on a network where the receiver is perfectly reachable.
+
+If the search comes up empty, or finds more than one receiver, it tells you and
+you pass the address explicitly. Discovery failing does not mean the shim will
+not work; it only affects finding the address for you.
 
 Then run A1 Evo Express as usual, and when it asks for the receiver's IP address,
 give it:

@@ -8,12 +8,7 @@ echo ============================================================
 echo.
 
 set "AVRIP=%~1"
-if "%AVRIP%"=="" set /p "AVRIP=Enter your receiver's IP address (e.g. 192.168.1.50): "
-if "%AVRIP%"=="" (
-    echo No IP address given, aborting.
-    pause
-    exit /b 1
-)
+if "%AVRIP%"=="" set /p "AVRIP=Receiver IP address (leave blank to search for it): "
 
 echo.
 echo  Leave this window OPEN while you run A1 Evo Express.
@@ -22,7 +17,7 @@ echo  When the app asks for the AV Receiver IP address, enter:
 echo.
 echo         127.0.0.1
 echo.
-echo  ^(not %AVRIP% - that bypasses the fix^)
+echo  ^(not the receiver's own address - that bypasses the fix^)
 echo.
 echo ============================================================
 echo.
@@ -37,7 +32,13 @@ if not defined PY (
     exit /b 1
 )
 
-"%PY%" "%~dp0avrshim.py" %AVRIP%
+if "%AVRIP%"=="" (
+    echo No address given - searching for your receiver...
+    echo.
+    "%PY%" "%~dp0avrshim.py"
+) else (
+    "%PY%" "%~dp0avrshim.py" "%AVRIP%"
+)
 
 echo.
 echo Shim stopped. Press any key to close.
