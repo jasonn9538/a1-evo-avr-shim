@@ -205,7 +205,7 @@ class Server(socketserver.ThreadingTCPServer):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Shim that fixes A1 Evo Express GET_AVRSTS timeouts.')
-    parser.add_argument('avr_ip', help="the receiver's IP address, e.g. 192.168.0.107")
+    parser.add_argument('avr_ip', help="the receiver's IP address, e.g. 192.168.1.50")
     parser.add_argument('--listen', default='0.0.0.0',
                         help='address to listen on (default: 0.0.0.0)')
     parser.add_argument('--ports', default=','.join(str(p) for p in DEFAULT_PORTS),
