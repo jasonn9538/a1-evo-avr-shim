@@ -195,7 +195,10 @@ class Handler(socketserver.BaseRequestHandler):
 
 
 class Server(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
+    # On Windows SO_REUSEADDR lets a second instance silently bind the same
+    # port, so two shims end up racing for connections. Only enable it where it
+    # means "reuse a TIME_WAIT port", not "share a live one".
+    allow_reuse_address = (os.name != 'nt')
     daemon_threads = True
 
 
